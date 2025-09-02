@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flex King Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: rgba(0, 0, 0, 0.7);
+      padding: 10px 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      position: relative;
+      z-index: 1002;
+    }
+
+    .header-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+    }
+
+    .header-left img {
+      height: 28px;
+      vertical-align: middle;
+      display: block;
+    }
+
+    .header-center h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.8em;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .menu-toggle {
+      cursor: pointer;
+      z-index: 1003;
+    }
+
+    .menu-toggle div {
+      width: 26px;
+      height: 3px;
+      background: #00ffff;
+      margin: 4px 0;
+      transition: 0.4s;
+    }
+
+    .side-menu {
+      position: fixed;
+      top: 0;
+      left: -180px;
+      width: 180px;
+      height: 100%;
+      background: #111;
+      padding-top: 48px;
+      transition: left 0.3s ease;
+      z-index: 9999;
+    }
+
+    .side-menu a {
+      display: block;
+      color: #fff;
+      padding: 10px 18px;
+      font-size: 0.85em;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid #333;
+    }
+
+    .side-menu a:hover {
+      background: #00ffff;
+      color: #000;
+    }
+
+    .side-menu.open {
+      left: 0;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .hero h2 {
+      font-size: 1.8em;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 0.95em;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .cta-button {
+      margin-top: 25px;
+      padding: 12px 25px;
+      background-color: #00ffff;
+      color: #000;
+      border: none;
+      border-radius: 25px;
+      font-size: 0.9em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .cta-button:hover {
+      background-color: #ffcc00;
+    }
+
+    .info-section {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .info-card {
+      background-color: rgba(255, 255, 255, 0.05);
+      padding: 22px;
+      border-radius: 8px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .info-card h3 {
+      color: #00ffff;
+      font-size: 1.1em;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .info-card p {
+      font-size: 0.9em;
+    }
+
+    footer {
+      background-color: rgba(0, 0, 0, 0.6);
+      text-align: center;
+      padding: 15px;
+      font-size: 0.8em;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="header-container">
+      <div class="header-left">
+        <img src="crown.png" alt="Crown Logo">
+      </div>
+      <div class="header-center">
+        <h1>Flex King Store</h1>
+      </div>
+      <div class="menu-toggle" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="side-menu" id="sideMenu">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <section class="hero">
+    <h2>Rule Your Digital Empire</h2>
+    <p>Welcome to Flex King Store — your destination for premium online services. From web development to branding, we help you build your kingdom with style and strategy.</p>
+    <button class="cta-button">Explore Services</button>
+  </section>
+
+  <section class="info-section">
+    <div class="info-card">
+      <h3>👑 Why Choose Flex King?</h3>
+      <p>We combine creativity, technology, and strategy to deliver services that elevate your brand. Whether you're a startup or a growing business, we tailor solutions that fit your goals.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>🚀 What We Offer</h3>
+      <p>Our services include web development, graphic design, social media branding, and digital consulting. Each service is crafted to help you stand out and succeed online.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>📞 Get in Touch</h3>
+      <p>Have questions or want to start a project? Visit our <a href="contact.html" style="color:#ffcc00;">Contact Page</a> or reach out via WhatsApp for instant support.</p>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 Flex King Store | Made with royalty in Jharkhand 👑
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("sideMenu").classList.toggle("open");
+    }
+  </script>
+
+</body>
+</html>
